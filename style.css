@@ -102,3 +102,8 @@ footer h2,footer a{color:#fff}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(max-width:370px){.top nav{font-size:.8rem;gap:6px}}
 .feed{width:100%;max-width:500px}
+#international{padding-top:88px}
+.trips{display:grid;grid-template-columns:1fr 1fr;gap:48px 40px;margin-top:32px}
+.trips h3{margin-top:18px}
+.trips p{margin-top:.3rem}
+@media(max-width:640px){#international{padding-top:60px}.trips{grid-template-columns:1fr;gap:40px}}
