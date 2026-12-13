@@ -32,8 +32,6 @@ figcaption,.source{font-size:.9rem;line-height:1.5;color:var(--soft);margin-top:
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.75rem}
 .btn{display:inline-block;background:var(--ink);color:#fff;border:1px solid var(--ink);padding:11px 22px;border-radius:8px;font-weight:600;text-decoration:none}
 .btn:hover{background:var(--link);border-color:var(--link)}
-.btn.quiet{background:none;color:var(--ink)}
-.btn.quiet:hover{background:var(--mist)}
 
 .band{background:var(--mist);padding:88px 0}
 .head{margin-bottom:56px}

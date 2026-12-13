@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -37,7 +37,6 @@
       <p class="lead">I’m Benchaphon Phukhen, a first-year Computer Engineering and Digital Technology student at Chulalongkorn University in Bangkok. I work on computer vision, and I like the part where a model becomes something people can use.</p>
       <p class="actions">
         <a class="btn" href="mailto:benchaphon500103@gmail.com">Email me</a>
-        <a class="btn quiet" href="https://github.com/bizcyben">GitHub</a>
       </p>
     </div>
     <figure>
@@ -50,7 +49,7 @@
     <div class="wrap">
       <div class="head">
         <h2>AI Tooth Decay Detection System</h2>
-        <p class="meta">Jun 2024 – Present. YOLOv8, PyTorch, OpenCV, Roboflow, LINE API</p>
+        <p class="meta">Jun 2024 – Present. YOLOv8, OpenCV, Roboflow, LINE API</p>
         <p class="lead">A LINE chatbot that lets parents photograph a child’s teeth and see which ones show decay, and how far it has gone.</p>
       </div>
 
@@ -86,6 +85,18 @@
         </figure>
       </div>
 
+      <div class="split wide-right">
+        <div>
+          <h3>Labelling and augmentation</h3>
+          <p>We outlined each tooth and coloured it by stage: green for normal, yellow for initial, orange for moderate and red for advanced.</p>
+          <p>We then augmented the images, for example by rotating them, so the model could handle photos taken at different angles.</p>
+        </div>
+        <figure>
+          <a href="img/labeled.jpg" aria-label="Open the labelled training images full size"><img loading="lazy" src="img/labeled.jpg" width="726" height="419" alt="Grid of 28 training photos of children’s teeth, many rotated, with each tooth outlined in green, yellow, orange or red"></a>
+          <figcaption>Training samples after labelling and augmentation. Select to enlarge.</figcaption>
+        </figure>
+      </div>
+
       <dl class="results">
         <div><dt>Precision</dt><dd>99.6%</dd></div>
         <div><dt>Recall</dt><dd>95%</dd></div>
@@ -100,7 +111,6 @@
         <div>
           <h3>In people’s hands</h3>
           <p>We put the model on LINE because families already use it. Send a photo, and the bot replies with a marked-up image, the stage of each tooth it finds, advice on what to do next, and a link for booking treatment.</p>
-          <p><a href="https://github.com/bizcyben/Line-Messaging-API-Dental-Caries-Detection">See the code on GitHub</a></p>
         </div>
       </div>
 
@@ -141,7 +151,7 @@
   <section id="experience" class="wrap">
     <h2>Experience and activities</h2>
     <ol class="log">
-      <li><p class="when">Nov 2026 – Feb 2027</p><div><h3>Interactive Game Developer, Childline Thailand Foundation</h3><p>Leading a team building a web game about children’s rights and the lives of street children and children who have left school. I designed the concept, storyline and mechanics, and run the four-month schedule.</p><p><a href="https://bizcyben.github.io/childlinegameweb/">Visit the project site</a></p></div></li>
+      <li><p class="when">Nov 2026 – Feb 2027</p><div><h3>Interactive Game Developer, Childline Thailand Foundation</h3><p>Leading a team building a web game about children’s rights and the lives of street children and children who have left school. I designed the concept, storyline and mechanics, and run the four-month schedule.</p></div></li>
       <li><p class="when">Aug 2026</p><div><h3>Krungsri Hackathon, Team Lead</h3><p>Top 20 finalist. Led the design of a financial planning solution for office workers covering savings, risk management and insurance, and produced the pitch video.</p></div></li>
       <li><p class="when">May – Jul 2026</p><div><h3>Robotics Study Visit, VAAM</h3><p>Prepared image data for training robot perception models and helped draft a research paper.</p></div></li>
       <li><p class="when">Oct – Nov 2025</p><div><h3>ODOS Digital Technology Program, Australia</h3><p>Built digital prototypes with design thinking and pitched team projects at Macquarie University and UTS.</p></div></li>
@@ -168,7 +178,7 @@
       <div>
         <h2>Skills</h2>
         <ul class="plain">
-          <li><b>Programming and AI</b>Python, Java, HTML, CSS, basic SQL, PyTorch, YOLO, OpenCV, Roboflow</li>
+          <li><b>Programming and AI</b>Python, Java, HTML, CSS, basic SQL, YOLO, OpenCV, Roboflow</li>
           <li><b>Hardware</b>Arduino, PLC programming, PCB design</li>
           <li><b>Working with people</b>Project coordination, public speaking and pitching, design thinking, research and reporting</li>
           <li><b>Tools</b>Excel, PowerPoint, Word, Canva</li>
