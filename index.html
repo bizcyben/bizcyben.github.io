@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benchaphon Phukhen | Portfolio</title>
+<meta name="description" content="Portfolio of Benchaphon Phukhen, Computer Engineering and Digital Technology student at Chulalongkorn University: AI tooth decay detection, 9th ASEAN Youth Camp, and more.">
+<meta property="og:title" content="Benchaphon Phukhen | Portfolio">
+<meta property="og:description" content="Computer engineering student at Chulalongkorn University. AI, computer vision and team leadership.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bizcyben.github.io/">
+<meta property="og:image" content="https://bizcyben.github.io/img/team.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2302203c'/><text x='16' y='22' font-family='sans-serif' font-size='16' font-weight='700' fill='white' text-anchor='middle'>B</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#main">Benchaphon Phukhen</a>
+    <nav aria-label="Main">
+      <a href="#tooth-decay">Tooth decay AI</a>
+      <a href="#asean">ASEAN camp</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero wrap">
+    <div>
+      <h1>I build AI projects and lead the teams behind them.</h1>
+      <p class="lead">I’m Benchaphon Phukhen, a first-year Computer Engineering and Digital Technology student at Chulalongkorn University in Bangkok. I work on computer vision, and I like the part where a model becomes something people can use.</p>
+      <p class="actions">
+        <a class="btn" href="mailto:benchaphon500103@gmail.com">Email me</a>
+        <a class="btn quiet" href="https://github.com/bizcyben">GitHub</a>
+      </p>
+    </div>
+    <figure>
+      <img src="img/present.jpg" width="536" height="350" alt="Three students in school uniform presenting the tooth decay project on a screen to officials seated around a meeting table">
+      <figcaption>Presenting the tooth decay project at the Chiang Rai Provincial Public Health Office.</figcaption>
+    </figure>
+  </section>
+
+  <section id="tooth-decay" class="band">
+    <div class="wrap">
+      <div class="head">
+        <h2>AI Tooth Decay Detection System</h2>
+        <p class="meta">Jun 2024 – Present. YOLOv8, PyTorch, OpenCV, Roboflow, LINE API</p>
+        <p class="lead">A LINE chatbot that lets parents photograph a child’s teeth and see which ones show decay, and how far it has gone.</p>
+      </div>
+
+      <div class="split">
+        <div>
+          <h3>The problem</h3>
+          <p>In Thailand, 72.1% of preschool children have tooth decay, but only 0.5% are treated at the initial stage. Early decay is hard for parents to recognise, so many children see a dentist only once it hurts.</p>
+          <p class="source">Source: National Oral Health Survey 2023 (9th edition), as cited in our project presentation.</p>
+        </div>
+        <div class="bars" role="img" aria-label="72.1 percent of preschool children have tooth decay; 0.5 percent are treated at the initial stage">
+          <p><b>72.1%</b> have tooth decay</p><div class="bar"><i style="width:72.1%"></i></div>
+          <p><b>0.5%</b> are treated at the initial stage</p><div class="bar hot"><i style="width:.5%"></i></div>
+        </div>
+      </div>
+
+      <h3>What the model looks for</h3>
+      <ul class="stages">
+        <li class="normal"><b>Normal</b>No visible decay.</li>
+        <li class="initial"><b>Initial</b>Can still be managed with fluoride, at home or from a dentist.</li>
+        <li class="moderate"><b>Moderate</b>Usually needs a filling.</li>
+        <li class="advanced"><b>Advanced</b>Needs a dentist soon, as infection is possible.</li>
+      </ul>
+
+      <div class="split wide-right">
+        <div>
+          <h3>How we built it</h3>
+          <p>I worked with two schoolmates and our advisor at Princess Chulabhorn Science High School Chiang Rai. We collected 1,176 images from 260 children, then cleaned and labelled them for instance segmentation.</p>
+          <p>We trained YOLOv8 on that dataset and kept going back to the data whenever results fell short.</p>
+        </div>
+        <figure>
+          <a href="img/pipeline.jpg" aria-label="Open the pipeline diagram full size"><img loading="lazy" src="img/pipeline.jpg" width="1800" height="1080" alt="Pipeline diagram: raw images go through processing, polygon labelling and feature selection, then YOLOv8 modelling and assessment. Good results go to the user application; otherwise the dataset step repeats."></a>
+          <figcaption>The pipeline, from raw photos to the app. Select to enlarge.</figcaption>
+        </figure>
+      </div>
+
+      <dl class="results">
+        <div><dt>Precision</dt><dd>99.6%</dd></div>
+        <div><dt>Recall</dt><dd>95%</dd></div>
+        <div><dt>mAP</dt><dd>0.70</dd></div>
+      </dl>
+
+      <div class="split wide-left">
+        <figure>
+          <a href="img/line-bot.jpg" aria-label="Open the LINE chatbot screenshots full size"><img loading="lazy" src="img/line-bot.jpg" width="1392" height="860" alt="Two phone screens of the DoFunYoung LINE chat: a photo of a child’s teeth is sent, and the bot replies with care advice, detected stages with confidence scores, and the photo marked up by tooth"></a>
+          <figcaption>DoFunYoung, our chatbot on LINE. Select to enlarge.</figcaption>
+        </figure>
+        <div>
+          <h3>In people’s hands</h3>
+          <p>We put the model on LINE because families already use it. Send a photo, and the bot replies with a marked-up image, the stage of each tooth it finds, advice on what to do next, and a link for booking treatment.</p>
+          <p><a href="https://github.com/bizcyben/Line-Messaging-API-Dental-Caries-Detection">See the code on GitHub</a></p>
+        </div>
+      </div>
+
+      <div class="split wide-right">
+        <div>
+          <h3>Where it goes next</h3>
+          <p>We presented the project to the Chiang Rai Provincial Public Health Office, with the aim of working together to reach more children and improve accuracy.</p>
+        </div>
+        <figure>
+          <img loading="lazy" src="img/team.jpg" width="1194" height="470" alt="The student team standing with six staff members of the Chiang Rai Provincial Public Health Office">
+          <figcaption>Our team with the Public Health Office staff.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="asean" class="camp">
+    <div class="wrap">
+      <div class="camp-text">
+        <h2>9th ASEAN Youth Camp</h2>
+        <p class="meta">Head of Public Relations &amp; Admin. May – Nov 2025, Chiang Rai</p>
+        <p class="lead">The camp brought young people from across ASEAN to Chiang Rai for cultural exchange and leadership. I led the team that told its story.</p>
+        <ul>
+          <li>Led the PR team and planned the content calendar.</li>
+          <li>Designed infographics for an international audience.</li>
+          <li>Coordinated with delegations from ASEAN member countries.</li>
+          <li>Prepared official documents in English.</li>
+        </ul>
+        <p>Scroll through the camp’s Facebook page here to see the posts.</p>
+        <p><a class="btn" href="https://www.facebook.com/profile.php?id=61577377122810">Open on Facebook</a></p>
+      </div>
+      <div class="feed" id="feed">
+        <p>The feed is loading. If it stays empty, your browser may be blocking Facebook. <a href="https://www.facebook.com/profile.php?id=61577377122810">Open the page on Facebook</a> instead.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="wrap">
+    <h2>Experience and activities</h2>
+    <ol class="log">
+      <li><p class="when">Nov 2026 – Feb 2027</p><div><h3>Interactive Game Developer, Childline Thailand Foundation</h3><p>Leading a team building a web game about children’s rights and the lives of street children and children who have left school. I designed the concept, storyline and mechanics, and run the four-month schedule.</p><p><a href="https://bizcyben.github.io/childlinegameweb/">Visit the project site</a></p></div></li>
+      <li><p class="when">Aug 2026</p><div><h3>Krungsri Hackathon, Team Lead</h3><p>Top 20 finalist. Led the design of a financial planning solution for office workers covering savings, risk management and insurance, and produced the pitch video.</p></div></li>
+      <li><p class="when">May – Jul 2026</p><div><h3>Robotics Study Visit, VAAM</h3><p>Prepared image data for training robot perception models and helped draft a research paper.</p></div></li>
+      <li><p class="when">Oct – Nov 2025</p><div><h3>ODOS Digital Technology Program, Australia</h3><p>Built digital prototypes with design thinking and pitched team projects at Macquarie University and UTS.</p></div></li>
+      <li><p class="when">Mar – Apr 2025</p><div><h3>Robot Camp, Harbin Engineering University, China</h3><p>CP ALL Scholarship. Programmed robotic arms, used LiDAR for spatial mapping and designed PCB circuits.</p></div></li>
+      <li><p class="when">May 2024 – Feb 2025</p><div><h3>Head of AI Club, PCSHS Chiang Rai</h3><p>Organised activities and mentored junior students on AI and computer vision projects.</p></div></li>
+    </ol>
+
+    <div class="cols">
+      <div>
+        <h2>Awards</h2>
+        <ul class="plain">
+          <li><b>Winner</b>PIM AI Junior Challenge, 2025</li>
+          <li><b>2nd Runner-up</b>26th National Software Contest (NSC)</li>
+          <li><b>Representative of Thailand</b>Sakura Science Exchange Program, Japan</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Education</h2>
+        <ul class="plain">
+          <li><b>Chulalongkorn University</b>B.Eng. in Computer Engineering and Digital Technology (CEDT), Aug 2026 – expected 2030</li>
+          <li><b>Princess Chulabhorn Science High School Chiang Rai</b>High school diploma, 2026. GPAX 3.96/4.00</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Skills</h2>
+        <ul class="plain">
+          <li><b>Programming and AI</b>Python, Java, HTML, CSS, basic SQL, PyTorch, YOLO, OpenCV, Roboflow</li>
+          <li><b>Hardware</b>Arduino, PLC programming, PCB design</li>
+          <li><b>Working with people</b>Project coordination, public speaking and pitching, design thinking, research and reporting</li>
+          <li><b>Tools</b>Excel, PowerPoint, Word, Canva</li>
+          <li><b>Languages</b>Thai (native), English (fluent, IELTS 6.0)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let’s talk</h2>
+    <p>I’m based in Bangkok and interested in project and product management, AI, data and robotics.</p>
+    <p class="mail"><a href="mailto:benchaphon500103@gmail.com">benchaphon500103@gmail.com</a></p>
+    <p><a href="https://github.com/bizcyben">github.com/bizcyben</a></p>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
