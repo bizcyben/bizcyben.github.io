@@ -102,3 +102,4 @@ footer h2,footer a{color:#fff}
   .feed{height:600px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:370px){.top nav{font-size:.8rem;gap:6px}}
